@@ -7,7 +7,7 @@ Centang di sini (atau salin ke issue GitHub). Tiap gerbang punya status; jangan 
 | Gerbang | Status | Dicek oleh | Tanggal |
 |---|---|---|---|
 | 1 — Sebelum menulis kode | LARI | | sisa: pertanyaan dosen 85%, cek Sheets C1–C8, deadline |
-| 2 — Setelah preprocessing | BELUM | | |
+| 2 — Setelah preprocessing | SELESAI | agent | 2026-12-06 |
 | 3 — Sebelum tuning & eksperimen final | BELUM | | |
 | 4 — Eksperimen final | BELUM | | |
 | 5 — UI | BELUM | | |
@@ -27,14 +27,14 @@ Centang di sini (atau salin ke issue GitHub). Tiap gerbang punya status; jangan 
 
 ## Gerbang 2 — Setelah preprocessing, sebelum model
 
-- [ ] `X_train.shape` dicetak dan jumlah fitur = 47 (kalau tidak, penyebabnya sudah dipahami)
-- [ ] `len(X_train) == 36168`, `len(X_test) == 9043`
-- [ ] Proporsi kelas "yes" di train dan test ±11,7%
-- [ ] Tidak ada NaN, semua kolom `float32`
-- [ ] `duration` tidak ada di kolom
-- [ ] `scaler` dan `pca` di-fit hanya di train (tes lolos)
-- [ ] `columns.json` dan `categories.json` tersimpan
-- [ ] `pytest -q` lolos semua
+- [x] `X_train.shape` dicetak dan jumlah fitur = 47 (kalau tidak, penyebabnya sudah dipahami)
+- [x] `len(X_train) == 36168`, `len(X_test) == 9043`
+- [x] Proporsi kelas "yes" di train dan test ±11,7%
+- [x] Tidak ada NaN, semua kolom `float32`
+- [x] `duration` tidak ada di kolom
+- [x] `scaler` dan `pca` di-fit hanya di train (tes lolos)
+- [x] `columns.json` dan `categories.json` tersimpan
+- [x] `pytest -q` lolos semua
 
 ## Gerbang 3 — Sebelum tuning dan eksperimen final
 
