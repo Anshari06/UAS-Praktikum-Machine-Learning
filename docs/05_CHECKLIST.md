@@ -6,7 +6,7 @@ Centang di sini (atau salin ke issue GitHub). Tiap gerbang punya status; jangan 
 
 | Gerbang | Status | Dicek oleh | Tanggal |
 |---|---|---|---|
-| 1 — Sebelum menulis kode | LARI | | sisa: pertanyaan dosen 85%, cek Sheets C1–C8, deadline |
+| 1 — Sebelum menulis kode | LARI | | sisa: cek Sheets C1–C8, tabel Sheets, deadline |
 | 2 — Setelah preprocessing | SELESAI | agent | 2026-12-06 |
 | 3 — Sebelum tuning & eksperimen final | BELUM | | |
 | 4 — Eksperimen final | BELUM | | |
@@ -18,12 +18,12 @@ Centang di sini (atau salin ke issue GitHub). Tiap gerbang punya status; jangan 
 ## Gerbang 1 — Sebelum menulis kode
 
 - [x] Metode 1D-CNN di data tabular: **dianggap disetujui, tidak perlu konfirmasi**
-- [ ] Jawaban dosen/asisten: target akurasi > 85% semua skenario atau minimal satu — jawabannya menentukan strategi S3-S6
+- [x] Target akurasi > 85%: dosen/asisten menjawab **cukup minimal salah satu dari 6 skenario**
 - [ ] Tab C1–C8 di Sheets sudah dicek, tidak ada kombinasi metode yang sama persis
 - [ ] Tabel Sheets sudah diperbaiki ("bank-full.csv", "Imbalanced 1: SMOTE, Imbalanced 2: RUS")
 - [ ] Peran dan deadline sudah diisi di `README.md` (di mode solo: minimal deadline)
-- [ ] Repo GitHub ada, semua yang pegang proyek punya akses
-- [ ] Versi library sudah dikunci di `requirements.txt` (hasil `print` versi dari Colab/venv yang dipakai)
+- [x] Repo GitHub ada, semua yang pegang proyek punya akses
+- [x] Versi library sudah dikunci di `requirements.txt` (hasil `print` versi dari Colab/venv yang dipakai)
 
 ## Gerbang 2 — Setelah preprocessing, sebelum model
 

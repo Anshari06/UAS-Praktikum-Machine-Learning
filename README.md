@@ -164,7 +164,7 @@ Update bagian ini tiap kali tugas selesai. Checklist teknis per tahap ada di `do
 | T1 Repo & setup | SELESAI | Anshari06 | github.com/Anshari06/UAS-Praktikum-Machine-Learning |
 | T2 Preprocessing | SELESAI | Anshari06 | pytest 9 passed, 1 skipped |
 | T3 EDA | SELESAI | Anshari06 | 4 grafik di report/figures |
-| T4 Model | BELUM | | |
+| T4 Model | SELESAI | Anshari06 | TF 2.17, 2 tes lolos |
 | T5 Evaluasi | BELUM | | |
 | T6 Tuning S1 | BELUM | | |
 | T7 Skenario S1–S6 | BELUM | | |
@@ -177,7 +177,7 @@ Update bagian ini tiap kali tugas selesai. Checklist teknis per tahap ada di `do
 ### Checklist keputusan administratif
 
 - [x] Metode 1D-CNN di data tabular: **dianggap disetujui, tidak perlu konfirmasi**
-- [ ] Tanyakan ke dosen/asisten: target akurasi > 85% berlaku untuk **semua** skenario atau cukup minimal satu? (soal tidak menyebut; jawabannya menentukan strategi S3–S6)
+- [x] Tanyakan ke dosen/asisten: target akurasi > 85% berlaku untuk **semua** skenario atau cukup minimal satu? → **Jawaban: minimal salah satu dari 6 skenario.**
 - [ ] Cek tab C1–C8 di Sheets: tidak ada kombinasi metode yang kembar
 - [ ] Tabel Sheets diperbaiki ("Imbalanced 1: SMOTE, Imbalanced 2: RUS", "bank-full.csv")
 - [ ] Deadline diisi di README
