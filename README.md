@@ -163,7 +163,7 @@ Update bagian ini tiap kali tugas selesai. Checklist teknis per tahap ada di `do
 |---|---|---|---|
 | T1 Repo & setup | SELESAI | Anshari06 | github.com/Anshari06/UAS-Praktikum-Machine-Learning |
 | T2 Preprocessing | SELESAI | Anshari06 | pytest 9 passed, 1 skipped |
-| T3 EDA | BELUM | | |
+| T3 EDA | SELESAI | Anshari06 | 4 grafik di report/figures |
 | T4 Model | BELUM | | |
 | T5 Evaluasi | BELUM | | |
 | T6 Tuning S1 | BELUM | | |

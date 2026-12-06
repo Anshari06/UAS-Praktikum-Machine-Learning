@@ -14,7 +14,7 @@ Update kolom **Status** di sini DAN tabel status di README bagian 9 setiap seles
 |---|---|---|---|---|---|---|
 | T1 | Repo & setup | Repo GitHub ada, struktur folder dibuat, `requirements.txt` terkunci versi, `data/bank-full.csv` sudah ditaruh di `data/` | — | A | SELESAI | Anshari06 |
 | T2 | `preprocess.py` | 5 fungsi sesuai spec bagian 4, `columns.json` + `categories.json` jadi, `X_train.shape` = (36168, 47) tercetak | T1 | A | SELESAI | Anshari06 |
-| T3 | EDA | `01_eda.ipynb`: distribusi kelas, unknown, `pdays=-1`, grafik untuk laporan | T1 | A | BELUM | |
+| T3 | EDA | `01_eda.ipynb`: distribusi kelas, unknown, `pdays=-1`, grafik untuk laporan | T1 | A | SELESAI | Anshari06 |
 | T4 | `model.py` | `build_cnn()` jalan dengan data dummy | T1 | B | BELUM | |
 | T5 | `evaluate.py` | Metrik kelas-yes + AUC dari probabilitas + timer, simpan ROC & confusion matrix | T1 | B | BELUM | |
 | T6 | Tuning S1 | 8 kombinasi jalan, `tuning.csv` jadi, `PARAMS` di `config.py` dikunci | T2, T4, T5 | B | BELUM | |
