@@ -161,7 +161,7 @@ Update bagian ini tiap kali tugas selesai. Checklist teknis per tahap ada di `do
 
 | Tugas (lihat papan tugas di `02`) | Status | Dikerjakan | Catatan |
 |---|---|---|---|
-| T1 Repo & setup | BELUM | | |
+| T1 Repo & setup | SELESAI | Anshari06 | github.com/Anshari06/UAS-Praktikum-Machine-Learning |
 | T2 Preprocessing | BELUM | | |
 | T3 EDA | BELUM | | |
 | T4 Model | BELUM | | |

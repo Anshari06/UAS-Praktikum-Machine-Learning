@@ -6,7 +6,7 @@ Centang di sini (atau salin ke issue GitHub). Tiap gerbang punya status; jangan 
 
 | Gerbang | Status | Dicek oleh | Tanggal |
 |---|---|---|---|
-| 1 — Sebelum menulis kode | BELUM | | |
+| 1 — Sebelum menulis kode | LARI | | sisa: pertanyaan dosen 85%, cek Sheets C1–C8, deadline |
 | 2 — Setelah preprocessing | BELUM | | |
 | 3 — Sebelum tuning & eksperimen final | BELUM | | |
 | 4 — Eksperimen final | BELUM | | |
