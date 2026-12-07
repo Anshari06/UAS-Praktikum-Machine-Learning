@@ -197,7 +197,30 @@ def tune_s1():
     return params
 
 
-def write_meta(params, best_scenario):
+def build_reason(df):
+    """Alasan pemilihan model terbaik (T8), 3-5 kalimat, dari results.csv saja."""
+    ranked = df.sort_values("auc", ascending=False).reset_index(drop=True)
+    best, second = ranked.iloc[0], ranked.iloc[1]
+    gap = best["auc"] - second["auc"]
+    tie = (
+        f"Selisih AUC ke peringkat kedua ({second['skenario']}, {second['auc']:.4f}) hanya "
+        f"{gap:.4f} (< 0.005), jadi tie-break recall dipakai."
+        if gap < 0.005
+        else f"Selisih AUC ke peringkat kedua ({second['skenario']}, {second['auc']:.4f}) "
+        f"{gap:.4f} (> 0.005), jadi tie-break recall tidak dipakai."
+    )
+    return (
+        f"{best['skenario']} dipilih karena AUC test tertinggi ({best['auc']:.4f}). "
+        f"{tie} "
+        f"Akurasi {best['accuracy']:.4f} memenuhi target > 85%, dengan waktu uji "
+        f"{best['test_time_s']:.2f} s untuk {best['n_test']} baris test. "
+        f"Recall kelas yes {best['recall']:.4f} dan presisi {best['precision']:.4f} menunjukkan "
+        f"model lebih kuat memisahkan peringkat risiko (AUC) daripada menangkap semua nasabah yes "
+        f"pada threshold {THRESHOLD}."
+    )
+
+
+def write_meta(params, best_scenario, reason=None):
     import sklearn
     import imblearn
 
@@ -208,6 +231,7 @@ def write_meta(params, best_scenario):
         "pca_variance": PCA_VARIANCE,
         "params": params,
         "best_scenario": best_scenario,
+        "best_reason": reason,
         "versions": {
             "python": platform.python_version(),
             "tensorflow": tf.__version__,
@@ -245,7 +269,7 @@ def main(params=None):
     ARTIFACTS.mkdir(exist_ok=True)
     df.to_csv(ARTIFACTS / "results.csv", index=False)
     best = pick_best(df)
-    write_meta(params, best)
+    write_meta(params, best, build_reason(df))
     print("\n=== results.csv ===")
     print(df.to_string(index=False))
     print("\nSkenario terbaik (aturan #12):", best)

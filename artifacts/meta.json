@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "drop_duration": true,
+  "threshold": 0.5,
+  "pca_variance": 0.95,
+  "params": {
+    "lr": 0.0005,
+    "batch_size": 32,
+    "dropout": 0.3,
+    "epochs": 50,
+    "patience": 7
+  },
+  "best_scenario": "S1",
+  "versions": {
+    "python": "3.13.16",
+    "tensorflow": "2.21.0",
+    "scikit-learn": "1.6.1",
+    "imbalanced-learn": "0.14.2",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6"
+  },
+  "hardware": {
+    "gpu": [
+      "/physical_device:GPU:0"
+    ],
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+  },
+  "predict_batch": 256,
+  "best_reason": "S1 dipilih karena AUC test tertinggi (0.7918). Selisih AUC ke peringkat kedua (S2, 0.7845) 0.0072 (> 0.005), jadi tie-break recall tidak dipakai. Akurasi 0.8920 memenuhi target > 85%, dengan waktu uji 2.50 s untuk 9043 baris test. Recall kelas yes 0.1418 dan presisi 0.6849 menunjukkan model lebih kuat memisahkan peringkat risiko (AUC) daripada menangkap semua nasabah yes pada threshold 0.5."
+}

@@ -110,21 +110,31 @@ uas-ml-bagian2/
 │   ├── preprocess.py        # A
 │   ├── model.py             # B
 │   ├── evaluate.py          # B
-│   └── run_scenarios.py     # B
+│   ├── run_scenarios.py     # B
+│   └── predict.py           # C — jalur inferensi UI
+├── scripts/
+│   ├── catatan.py           # generate tabel §7/§8/§10 catatan_hasil.md
+│   ├── figures.py           # generate semua grafik laporan
+│   ├── ablation_duration.py # ablation §9
+│   └── patch_keras_compat.py# model Colab bisa dimuat TF 2.17
 ├── tests/
-│   └── test_pipeline.py     # A dan B (tes anti-kebocoran)
+│   └── test_*.py            # A dan B (tes anti-kebocoran + tes inferensi)
 ├── notebooks/
 │   ├── 01_eda.ipynb         # A
 │   └── 02_experiments.ipynb # B (memanggil src/, tidak menulis ulang logika)
 ├── artifacts/
 │   ├── columns.json         # urutan kolom setelah encoding
 │   ├── categories.json      # opsi kategori untuk dropdown UI
-│   ├── meta.json            # seed, versi library, hardware, skenario terbaik
+│   ├── meta.json            # seed, versi library, hardware, skenario terbaik + alasannya
 │   ├── results.csv          # tabel hasil S1–S6
+│   ├── tuning.csv           # 8 kombinasi tuning S1
+│   ├── ablation_duration.csv# hasil ablation §9 (bukan bagian F1)
 │   └── S1/ ... S6/          # model.keras, scaler.joblib, pca.joblib, roc.png, dst
 ├── app/
 │   └── app.py               # C (Streamlit)
-└── report/                  # C menyatukan
+└── report/
+    ├── catatan_hasil.md     # angka mentah semua run
+    └── figures/             # semua grafik laporan
 ```
 
 ---
@@ -140,6 +150,16 @@ pip install -r requirements.txt
 ```
 
 Eksperimen final dijalankan di Google Colab dengan GPU. **Semua 6 skenario final dijalankan di satu sesi dan satu mesin yang sama**, supaya perbandingan waktu komputasi adil.
+
+Versi di `requirements.txt` = env Run F1 (Colab, TF 2.21.0) dan tercatat di `artifacts/meta.json`. Kalau mesinmu punya TF lebih lama (mis. 2.17), `model.keras` tetap bisa dimuat: file di `artifacts/S*/` sudah dinormalisasi dengan `scripts/patch_keras_compat.py` (menghapus field `quantization_config`, bobot tidak berubah). Semua tes lolos di TF 2.17 dan 2.21.
+
+Menjalankan UI:
+
+```bash
+streamlit run app/app.py
+```
+
+UI memakai skenario terbaik dari `artifacts/meta.json` (S1) dan menampilkan metrik test-nya. Tidak ada resampling saat inferensi.
 
 ---
 
@@ -157,7 +177,7 @@ Eksperimen final dijalankan di Google Colab dengan GPU. **Semua 6 skenario final
 
 Update bagian ini tiap kali tugas selesai. Checklist teknis per tahap ada di `docs/05_CHECKLIST.md`; papan tugas (siapa ngerjain apa, status BELUM/LARI/SELESAI) ada di `02_PEMBAGIAN_TUGAS.md`.
 
-### Status: Fase 1 (T1–T5) selesai
+### Status: Fase 1–3 selesai (F1 & grafik beres, UI siap diuji di laptop lain)
 
 | Tugas (lihat papan tugas di `02`) | Status | Dikerjakan | Catatan |
 |---|---|---|---|
@@ -166,12 +186,12 @@ Update bagian ini tiap kali tugas selesai. Checklist teknis per tahap ada di `do
 | T3 EDA | SELESAI | Anshari06 | 4 grafik di report/figures |
 | T4 Model | SELESAI | Anshari06 | TF 2.17, 2 tes lolos |
 | T5 Evaluasi | SELESAI | Anshari06 | 4 tes, pytest 15 passed |
-| T6 Tuning S1 | LARI | Anshari06 | kode + notebook siap; run di Colab |
-| T7 Skenario S1–S6 | LARI | Anshari06 | kode + notebook siap; run di Colab |
-| T8 Pilih model terbaik | BELUM | | |
-| T9 UI Streamlit | BELUM | | |
-| T10 Analisis & angka | BELUM | | |
-| T11 Laporan | BELUM | | |
+| T6 Tuning S1 | SELESAI | Anshari06 | 8 kombinasi Colab; lr 5e-4 / batch 32 / dropout 0,3 |
+| T7 Skenario S1–S6 | SELESAI | Anshari06 | Run F1 satu sesi Colab GPU; `results.csv` 6 baris |
+| T8 Pilih model terbaik | SELESAI | Anshari06 | S1 (AUC 0,7918), alasan di `meta.json` |
+| T9 UI Streamlit | LARI | Anshari06 | kode + 5 input uji lolos; tinggal uji di laptop lain + screenshot |
+| T10 Grafik & angka | SELESAI | Anshari06 | `scripts/figures.py`, semua grafik wajib ada |
+| T11 Laporan | BELUM | | bahan lengkap di `report/catatan_hasil.md` |
 | T12 Final & kumpul | BELUM | | |
 
 ### Checklist keputusan administratif

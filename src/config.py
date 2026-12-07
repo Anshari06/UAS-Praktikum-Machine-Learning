@@ -11,7 +11,8 @@ PCA_VARIANCE = 0.95
 THRESHOLD = 0.5
 PREDICT_BATCH = 256
 
-PARAMS = {"lr": 1e-3, "batch_size": 32, "dropout": 0.3, "epochs": 50, "patience": 7}
+# Dikunci dari tuning S1 (artifacts/tuning.csv, val_auc 0.8230). Jangan diubah tanpa rerun.
+PARAMS = {"lr": 5e-4, "batch_size": 32, "dropout": 0.3, "epochs": 50, "patience": 7}
 
 TUNING_GRID = {
     "lr": [1e-3, 5e-4],

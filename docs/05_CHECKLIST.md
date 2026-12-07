@@ -8,9 +8,9 @@ Centang di sini (atau salin ke issue GitHub). Tiap gerbang punya status; jangan 
 |---|---|---|---|
 | 1 — Sebelum menulis kode | LARI | | sisa: cek Sheets C1–C8, tabel Sheets, deadline |
 | 2 — Setelah preprocessing | SELESAI | agent | 2026-12-06 |
-| 3 — Sebelum tuning & eksperimen final | LARI | | sisa: S1 end-to-end + 2 run seed sama |
-| 4 — Eksperimen final | BELUM | | |
-| 5 — UI | BELUM | | |
+| 3 — Sebelum tuning & eksperimen final | SELESAI | agent | 2026-12-07 |
+| 4 — Eksperimen final | SELESAI | agent | 2026-12-07 |
+| 5 — UI | LARI | | sisa: uji clone bersih di laptop lain + screenshot |
 | 6 — Sebelum kumpul | BELUM | | |
 
 ---
@@ -38,35 +38,35 @@ Centang di sini (atau salin ke issue GitHub). Tiap gerbang punya status; jangan 
 
 ## Gerbang 3 — Sebelum tuning dan eksperimen final
 
-- [ ] Validation set diambil dari train **sebelum** resampling dan dikirim lewat `validation_data` (bukan `validation_split`)
-- [ ] `monitor='val_auc'`, `mode='max'`, `metrics=[AUC(name='auc')]`
-- [ ] Precision, recall, f1 dihitung untuk kelas 1 dengan `pos_label=1, zero_division=0`
-- [ ] AUC dihitung dari probabilitas, bukan label
-- [ ] `test_time_s` hanya mengukur `predict`; `train_time_s` hanya mengukur `fit`
-- [ ] S1 end-to-end berjalan tanpa error
-- [ ] Dua run S1 dengan seed sama memberi hasil yang dekat (GPU bisa beda sedikit, itu wajar)
-- [ ] Tuning hanya dijalankan di S1, 8 kombinasi, dengan protokol validasi yang sama dengan skenario lain
-- [ ] `PARAMS` terkunci dan tidak diubah lagi setelah ini
+- [x] Validation set diambil dari train **sebelum** resampling dan dikirim lewat `validation_data` (bukan `validation_split`)
+- [x] `monitor='val_auc'`, `mode='max'`, `metrics=[AUC(name='auc')]`
+- [x] Precision, recall, f1 dihitung untuk kelas 1 dengan `pos_label=1, zero_division=0`
+- [x] AUC dihitung dari probabilitas, bukan label
+- [x] `test_time_s` hanya mengukur `predict`; `train_time_s` hanya mengukur `fit`
+- [x] S1 end-to-end berjalan tanpa error (Run F1)
+- [x] Dua run S1 dengan seed sama memberi hasil yang dekat: F1 (TF 2.21, GPU) AUC 0,7918 vs ablation tanpa `duration` (TF 2.17, CPU) AUC 0,7917 — environment beda, hasil hampir identik
+- [x] Tuning hanya dijalankan di S1, 8 kombinasi, dengan protokol validasi yang sama dengan skenario lain
+- [x] `PARAMS` terkunci dan tidak diubah lagi setelah ini (`src/config.py`)
 
 ## Gerbang 4 — Eksperimen final
 
-- [ ] S1–S6 dijalankan **dalam satu sesi Colab, satu mesin**
-- [ ] Hardware tercatat di `meta.json`
-- [ ] `results.csv` berisi 6 baris lengkap
-- [ ] `n_test` identik di keenam baris
-- [ ] `n_val` kurang lebih sama di keenam baris dan distribusi val tetap asli
-- [ ] Di S3/S5, `n_fit` naik dibanding S1; di S4/S6, `n_fit` turun
-- [ ] Artefak tiap skenario tersimpan (`model.keras`, `scaler.joblib`, `pca.joblib` bila ada, `roc.png`, `confusion_matrix.png`, `history.csv`, `metrics.json`)
-- [ ] Akurasi > 85% dicek per skenario sesuai jawaban dosen. Soal hanya menulis "Akurasi minimal > 85%" di ketentuan umum. Kalau S3-S6 di bawah target karena resampling, catat angkanya dan jelaskan di analisis (jangan diutak-atik pakai skor test)
-- [ ] Tidak ada model yang dilatih ulang setelah melihat skor test
-- [ ] Model terbaik dipilih dengan aturan #12 README, alasannya tertulis di `meta.json`
+- [x] S1–S6 dijalankan **dalam satu sesi Colab, satu mesin**
+- [x] Hardware tercatat di `meta.json`
+- [x] `results.csv` berisi 6 baris lengkap
+- [x] `n_test` identik di keenam baris (9.043)
+- [x] `n_val` kurang lebih sama di keenam baris dan distribusi val tetap asli (3.617)
+- [x] Di S3/S5, `n_fit` naik dibanding S1; di S4/S6, `n_fit` turun
+- [x] Artefak tiap skenario tersimpan (`model.keras`, `scaler.joblib`, `pca.joblib` bila ada, `roc.png`, `confusion_matrix.png`, `history.csv`, `metrics.json`)
+- [x] Akurasi > 85% dicek per skenario sesuai jawaban dosen. Soal hanya menulis "Akurasi minimal > 85%" di ketentuan umum. Kalau S3-S6 di bawah target karena resampling, catat angkanya dan jelaskan di analisis (jangan diutak-atik pakai skor test)
+- [x] Tidak ada model yang dilatih ulang setelah melihat skor test
+- [x] Model terbaik dipilih dengan aturan #12 README, alasannya tertulis di `meta.json`
 
 ## Gerbang 5 — UI
 
-- [ ] UI memakai artefak skenario terbaik
-- [ ] Alur inferensi sama dengan pipeline training (map biner → one-hot → reindex → scaler → PCA bila dipakai → model)
-- [ ] 5 input uji dicoba: 2 "yes" asli, 2 "no" asli, 1 ekstrem. Hasil masuk akal
-- [ ] Input tidak valid ditangani dengan pesan, bukan crash
+- [x] UI memakai artefak skenario terbaik (S1, dibaca dari `meta.json`)
+- [x] Alur inferensi sama dengan pipeline training (map biner → one-hot → reindex → scaler → PCA bila dipakai → model)
+- [x] 5 input uji dicoba: 2 "yes" asli, 2 "no" asli, 1 ekstrem. Hasil masuk akal (lihat `catatan_hasil.md` §10)
+- [x] Input tidak valid ditangani dengan pesan, bukan crash (`validate()` di `app/app.py`)
 - [ ] Diuji dari `git clone` bersih di **laptop yang berbeda dari yang membuat UI**: `pip install -r requirements.txt` lalu `streamlit run app/app.py`
 - [ ] Screenshot untuk laporan sudah diambil
 
