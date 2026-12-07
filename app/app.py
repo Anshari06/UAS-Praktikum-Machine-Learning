@@ -131,9 +131,9 @@ def main():
         f"day={d['day']}, campaign={d['campaign']}, pdays={d['pdays']} (belum pernah dikontak), "
         f"previous={d['previous']}, poutcome={d['poutcome']} — buka expander untuk mengubah."
     )
-    st.caption("Contoh uji: **NO** → biarkan semua nilai bawaan, langsung klik Prediksi (p ≈ 0,21). "
+    st.caption("Contoh uji: **NO** → biarkan semua nilai bawaan, langsung klik Prediksi (p = 0,2164). "
                "**YES** → age 65, job retired, balance 3000, lalu di Detail kampanye: month sep, "
-               "poutcome success (p ≈ 0,66).")
+               "poutcome success (p = 0,6844). Lihat README bagian 7 untuk patokan lengkap.")
     if st.button("Prediksi", type="primary"):
         error = validate(raw)
         if error:

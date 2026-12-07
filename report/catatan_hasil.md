@@ -239,7 +239,15 @@ Uji UI dengan 5 input (dijalankan lewat `src/predict.py`, model `artifacts/S1/`)
 
 Baris uji disimpan di `artifacts/ui_test_rows.json` (bisa dipakai ulang untuk demo).
 
-> Demo cepat tanpa mengisi 15 field: biarkan semua nilai bawaan lalu klik Prediksi → **NO** (p ≈ 0,21). Untuk **YES**: isi age 65, job retired, balance 3000, lalu di "Detail kampanye" pilih month `sep` dan poutcome `success` → p ≈ 0,66. Keduanya dihitung dari model S1 yang sama, bukan angka karangan.
+> **Patokan uji UI** (field lain tetap bawaan; diverifikasi terhadap `artifacts/S1/`):
+>
+> | # | Yang diubah | Probabilitas "yes" | Label |
+> |---|---|---|---|
+> | 1 | tidak ada (semua bawaan) | 0,2164 | NO |
+> | 2 | age 65, job `retired`, balance 3000, month `sep`, poutcome `success` | 0,6844 | YES |
+> | 3 | age 95, balance −8019, campaign 63, pdays −1, previous 0 | 0,2223 | NO |
+>
+> Tabel yang sama ada di `README.md` §7 dan dikunci di `tests/test_app.py`. Yang wajib sama adalah label; probabilitas boleh bergeser 3–4 desimal antar versi library.
 
 - [ ] Diuji dari `git clone` bersih di laptop yang berbeda dari yang membuat UI (nama: ........ , tanggal: ........) — **belum**, menunggu uji rekan kelompok
 - Screenshot: `report/figures/ui_*.png` — **belum** (ambil saat uji di laptop lain)

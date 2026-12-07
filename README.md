@@ -161,6 +161,21 @@ streamlit run app/app.py
 
 UI memakai skenario terbaik dari `artifacts/meta.json` (S1) dan menampilkan metrik test-nya. Tidak ada resampling saat inferensi.
 
+### Uji cepat UI (patokan)
+
+Tiga skenario di bawah sudah diverifikasi terhadap model S1 di `artifacts/S1/`. Field yang tidak disebut tetap nilai bawaan UI (age 40, balance 500, job admin., marital divorced, education primary, default/housing/loan no, contact cellular, month may, poutcome unknown, day 15, campaign 1, pdays −1, previous 0).
+
+| # | Yang diubah | Probabilitas "yes" yang benar | Label |
+|---|---|---|---|
+| 1 | tidak ada (semua bawaan) | **0,2164** | NO |
+| 2 | age 65, job `retired`, balance 3000, month `sep`, poutcome `success` | **0,6844** | YES |
+| 3 | age 95, balance −8019, campaign 63, pdays −1, previous 0 | **0,2223** | NO |
+
+- Tes 1 adalah patokan utama: kalau hasilnya 0,2164 (±0,001), berarti `columns.json` + scaler + model + threshold tersambung benar. Kalau jauh berbeda, biasanya yang salah `columns.json` atau scaler.
+- Yang **wajib sama** adalah label (YES/NO). Probabilitas bisa bergeser di 3–4 desimal terakhir antar versi TF/sklearn atau CPU/GPU.
+- Patokan ini dikunci di `tests/test_app.py`; kalau model S1 di-retrain, angka di tabel dan tes harus diperbarui bersama.
+- Ground truth 5 baris uji lengkap: `artifacts/ui_test_rows.json`.
+
 ---
 
 ## 8. Aturan emas
