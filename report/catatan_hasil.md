@@ -239,6 +239,8 @@ Uji UI dengan 5 input (dijalankan lewat `src/predict.py`, model `artifacts/S1/`)
 
 Baris uji disimpan di `artifacts/ui_test_rows.json` (bisa dipakai ulang untuk demo).
 
+> Demo cepat tanpa mengisi 15 field: biarkan semua nilai bawaan lalu klik Prediksi → **NO** (p ≈ 0,21). Untuk **YES**: isi age 65, job retired, balance 3000, lalu di "Detail kampanye" pilih month `sep` dan poutcome `success` → p ≈ 0,66. Keduanya dihitung dari model S1 yang sama, bukan angka karangan.
+
 - [ ] Diuji dari `git clone` bersih di laptop yang berbeda dari yang membuat UI (nama: ........ , tanggal: ........) — **belum**, menunggu uji rekan kelompok
 - Screenshot: `report/figures/ui_*.png` — **belum** (ambil saat uji di laptop lain)
 

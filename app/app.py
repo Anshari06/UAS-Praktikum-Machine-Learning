@@ -36,6 +36,18 @@ NUMERIC = {
 BINARY = ["default", "housing", "loan"]
 CATEGORICAL = ["job", "marital", "education", "contact", "month", "poutcome"]
 
+# Nilai bawaan field "Detail kampanye" — metadata kampanye, bukan atribut nasabah.
+# Dipakai sebagai `value=`/`index=` dan disebut ulang di caption supaya hasil bisa dijelaskan.
+DEFAULT_KAMPANYE = {
+    "contact": "cellular",
+    "month": "may",
+    "day": 15,
+    "campaign": 1,
+    "pdays": -1,
+    "previous": 0,
+    "poutcome": "unknown",
+}
+
 
 @st.cache_resource
 def load_model():
@@ -47,10 +59,14 @@ def load_model():
     return model, scaler, pca
 
 
+def select(name, label):
+    return st.selectbox(label, CATEGORIES[name], index=CATEGORIES[name].index(DEFAULT_KAMPANYE[name]))
+
+
 def build_form():
     raw = {}
     st.subheader("Data nasabah")
-    col1, col2, col3 = st.columns(3)
+    col1, col2 = st.columns(2)
     with col1:
         raw["age"] = st.number_input("Usia (tahun)", *NUMERIC["age"][:2], NUMERIC["age"][2])
         raw["job"] = st.selectbox("Pekerjaan", CATEGORIES["job"])
@@ -61,14 +77,22 @@ def build_form():
         raw["default"] = st.selectbox("Pernah gagal bayar?", ["no", "yes"])
         raw["housing"] = st.selectbox("Punya kredit rumah?", ["no", "yes"])
         raw["loan"] = st.selectbox("Punya pinjaman pribadi?", ["no", "yes"])
-    with col3:
-        raw["contact"] = st.selectbox("Jenis kontak", CATEGORIES["contact"])
-        raw["month"] = st.selectbox("Bulan kontak terakhir", CATEGORIES["month"])
-        raw["poutcome"] = st.selectbox("Hasil kampanye sebelumnya", CATEGORIES["poutcome"])
-        raw["day"] = st.number_input("Tanggal kontak terakhir", *NUMERIC["day"][:2], NUMERIC["day"][2])
-        raw["campaign"] = st.number_input("Jumlah kontak di kampanye ini", *NUMERIC["campaign"][:2], NUMERIC["campaign"][2])
-        raw["pdays"] = st.number_input("Hari sejak kontak sebelumnya", *NUMERIC["pdays"][:2], NUMERIC["pdays"][2])
-        raw["previous"] = st.number_input("Jumlah kontak sebelumnya", *NUMERIC["previous"][:2], NUMERIC["previous"][2])
+
+    with st.expander("Detail kampanye (7 field)"):
+        c1, c2, c3 = st.columns(3)
+        with c1:
+            raw["contact"] = select("contact", "Jenis kontak")
+            raw["month"] = select("month", "Bulan kontak terakhir")
+            raw["poutcome"] = select("poutcome", "Hasil kampanye sebelumnya")
+        with c2:
+            raw["day"] = st.number_input("Tanggal kontak terakhir", *NUMERIC["day"][:2], DEFAULT_KAMPANYE["day"])
+            raw["campaign"] = st.number_input("Jumlah kontak di kampanye ini", *NUMERIC["campaign"][:2],
+                                             DEFAULT_KAMPANYE["campaign"])
+        with c3:
+            raw["pdays"] = st.number_input("Hari sejak kontak sebelumnya", *NUMERIC["pdays"][:2],
+                                          DEFAULT_KAMPANYE["pdays"])
+            raw["previous"] = st.number_input("Jumlah kontak sebelumnya", *NUMERIC["previous"][:2],
+                                             DEFAULT_KAMPANYE["previous"])
     return raw
 
 
@@ -101,6 +125,15 @@ def main():
 
     model, scaler, pca = load_model()
     raw = build_form()
+    d = DEFAULT_KAMPANYE
+    st.caption(
+        f"Field di 'Detail kampanye' memakai nilai bawaan: contact={d['contact']}, month={d['month']}, "
+        f"day={d['day']}, campaign={d['campaign']}, pdays={d['pdays']} (belum pernah dikontak), "
+        f"previous={d['previous']}, poutcome={d['poutcome']} — buka expander untuk mengubah."
+    )
+    st.caption("Contoh uji: **NO** → biarkan semua nilai bawaan, langsung klik Prediksi (p ≈ 0,21). "
+               "**YES** → age 65, job retired, balance 3000, lalu di Detail kampanye: month sep, "
+               "poutcome success (p ≈ 0,66).")
     if st.button("Prediksi", type="primary"):
         error = validate(raw)
         if error:
