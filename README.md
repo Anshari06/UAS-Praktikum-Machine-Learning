@@ -166,8 +166,8 @@ Update bagian ini tiap kali tugas selesai. Checklist teknis per tahap ada di `do
 | T3 EDA | SELESAI | Anshari06 | 4 grafik di report/figures |
 | T4 Model | SELESAI | Anshari06 | TF 2.17, 2 tes lolos |
 | T5 Evaluasi | SELESAI | Anshari06 | 4 tes, pytest 15 passed |
-| T6 Tuning S1 | BELUM | | |
-| T7 Skenario S1–S6 | BELUM | | |
+| T6 Tuning S1 | LARI | Anshari06 | kode + notebook siap; run di Colab |
+| T7 Skenario S1–S6 | LARI | Anshari06 | kode + notebook siap; run di Colab |
 | T8 Pilih model terbaik | BELUM | | |
 | T9 UI Streamlit | BELUM | | |
 | T10 Analisis & angka | BELUM | | |

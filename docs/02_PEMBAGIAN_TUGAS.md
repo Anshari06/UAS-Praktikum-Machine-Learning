@@ -17,8 +17,8 @@ Update kolom **Status** di sini DAN tabel status di README bagian 9 setiap seles
 | T3 | EDA | `01_eda.ipynb`: distribusi kelas, unknown, `pdays=-1`, grafik untuk laporan | T1 | A | SELESAI | Anshari06 |
 | T4 | `model.py` | `build_cnn()` jalan dengan data dummy | T1 | B | SELESAI | Anshari06 |
 | T5 | `evaluate.py` | Metrik kelas-yes + AUC dari probabilitas + timer, simpan ROC & confusion matrix | T1 | B | SELESAI | Anshari06 |
-| T6 | Tuning S1 | 8 kombinasi jalan, `tuning.csv` jadi, `PARAMS` di `config.py` dikunci | T2, T4, T5 | B | BELUM | |
-| T7 | `run_scenarios.py` | `run_scenario()` sesuai urutan wajib spec, S1–S6 selesai dalam satu sesi, `results.csv` 6 baris, artefak tiap skenario tersimpan | T6 | B | BELUM | |
+| T6 | Tuning S1 | 8 kombinasi jalan, `tuning.csv` jadi, `PARAMS` di `config.py` dikunci | T2, T4, T5 | B | LARI | Anshari06 — kode siap, menunggu run Colab |
+| T7 | `run_scenarios.py` | `run_scenario()` sesuai urutan wajib spec, S1–S6 selesai dalam satu sesi, `results.csv` 6 baris, artefak tiap skenario tersimpan | T6 | B | LARI | Anshari06 — kode siap, menunggu run Colab |
 | T8 | Pilih model terbaik | Aturan #12 README diterapkan, alasan 3–5 kalimat tertulis di `meta.json` | T7 | B | BELUM | |
 | T9 | UI Streamlit | `app/app.py` jalan dengan artefak asli, lolos 5 input uji, jalan dari clone bersih di laptop lain | T2, T8 | C | BELUM | |
 | T10 | Grafik & angka laporan | Semua gambar wajib dari `04_LAPORAN.md` bagian 5 jadi, angka diambil dari `results.csv` | T7 | C | BELUM | |

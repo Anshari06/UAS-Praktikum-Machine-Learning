@@ -8,7 +8,7 @@ Centang di sini (atau salin ke issue GitHub). Tiap gerbang punya status; jangan 
 |---|---|---|---|
 | 1 — Sebelum menulis kode | LARI | | sisa: cek Sheets C1–C8, tabel Sheets, deadline |
 | 2 — Setelah preprocessing | SELESAI | agent | 2026-12-06 |
-| 3 — Sebelum tuning & eksperimen final | BELUM | | |
+| 3 — Sebelum tuning & eksperimen final | LARI | | sisa: S1 end-to-end + 2 run seed sama |
 | 4 — Eksperimen final | BELUM | | |
 | 5 — UI | BELUM | | |
 | 6 — Sebelum kumpul | BELUM | | |
