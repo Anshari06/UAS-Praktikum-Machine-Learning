@@ -157,15 +157,15 @@ Eksperimen final dijalankan di Google Colab dengan GPU. **Semua 6 skenario final
 
 Update bagian ini tiap kali tugas selesai. Checklist teknis per tahap ada di `docs/05_CHECKLIST.md`; papan tugas (siapa ngerjain apa, status BELUM/LARI/SELESAI) ada di `02_PEMBAGIAN_TUGAS.md`.
 
-### Status: belum ada yang dikerjakan
+### Status: Fase 1 (T1–T5) selesai
 
 | Tugas (lihat papan tugas di `02`) | Status | Dikerjakan | Catatan |
 |---|---|---|---|
 | T1 Repo & setup | SELESAI | Anshari06 | github.com/Anshari06/UAS-Praktikum-Machine-Learning |
-| T2 Preprocessing | SELESAI | Anshari06 | pytest 9 passed, 1 skipped |
+| T2 Preprocessing | SELESAI | Anshari06 | pytest lolos, 47 fitur |
 | T3 EDA | SELESAI | Anshari06 | 4 grafik di report/figures |
 | T4 Model | SELESAI | Anshari06 | TF 2.17, 2 tes lolos |
-| T5 Evaluasi | BELUM | | |
+| T5 Evaluasi | SELESAI | Anshari06 | 4 tes, pytest 15 passed |
 | T6 Tuning S1 | BELUM | | |
 | T7 Skenario S1–S6 | BELUM | | |
 | T8 Pilih model terbaik | BELUM | | |
